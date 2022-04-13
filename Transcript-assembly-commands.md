@@ -122,3 +122,7 @@ for file in Assemblies/Stringtie_Merge/*gtf; do outfile=$(basename ${file} .gtf)
 for folder in Inputs/Reads/SRR*; do echo -ne "\n\n## Running portcullis on sample ${folder} ..." && cd Hisat2/$(basename ${folder}) && rm -rf portcullis && portcullis prep -o portcullis/1-prep ../../Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa Hisat2.bam > prep.log 2>&1 && portcullis junc -o portcullis/2-junc/portcullis portcullis/1-prep > junc.log 2>&1 && portcullis filt -o portcullis/3-filt/portcullis portcullis/1-prep portcullis/2-junc/portcullis*tab > filt.log 2>&1 && cd ../.. && echo done;done
 
 ```
+
+```console
+for folder in Inputs/Reads/SRR*; do echo -ne "\n\n## Running portcullis on sample ${folder} ..." && cd Hisat2/$(basename ${folder}) && rm -rf portcullis && portcullis full --keep_temp ../../Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa Hisat2.bam > portcullis.log 2>&1 && cd ../.. && echo done;done
+```
