@@ -85,7 +85,7 @@ mkdir -p Mikado_Compare && mikado compare -r Assemblies/stringtie-SRR5956436.gtf
 ### 5.2 Compare vs reference annotation
 
 ```console
-mkdir -p Mikado_Compare && for file in Assemblies/str*gtf; do outfile=$(basename ${file} .gtf) && echo $file && mikado compare -r Inputs/Reference/Athaliana_447_Araport11.gene_exons.regionA.gtf -p $file -o Mikado_Compare/mikado_compare_ref_v_${outfile}; done
+mkdir -p Mikado_Compare && for file in Assemblies/str*gtf; do outfile=$(basename ${file} .gtf) && echo $file && mikado compare -r Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf -p $file -o Mikado_Compare/mikado_compare_ref_v_${outfile}; done
 
 ```
 
@@ -112,7 +112,7 @@ cat Assemblies/str* | gffread -T -M -K -Q -o Assemblies/Stringtie_Merge/all_stri
 ### 6.4 Compare vs reference annotation
 
 ```console
-for file in Assemblies/Stringtie_Merge/*gtf; do outfile=$(basename ${file} .gtf) && echo $file && mikado compare -r Inputs/Reference/Athaliana_447_Araport11.gene_exons.regionA.gtf -p $file -o mikado_compare_ref_v_${outfile}; done
+for file in Assemblies/Stringtie_Merge/*gtf; do outfile=$(basename ${file} .gtf) && echo $file && mikado compare -r Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf -p $file -o mikado_compare_ref_v_${outfile}; done
 
 ```
 
