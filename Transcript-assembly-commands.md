@@ -94,19 +94,19 @@ mkdir -p Mikado_Compare && for file in Assemblies/str*gtf; do outfile=$(basename
 ### 6.1 Stringtie `--merge`
 
 ```console
-assemblies="" && for i in Assemblies/str*; do assemblies="$assemblies $i"; done; echo -ne "\n\n## Running stringtie --merge on $assemblies\n"; mkdir -p Assemblies/Stringtie_Merge && stringtie --merge $assemblies -o Assemblies/Stringtie_Merge/merged_stringtie.gtf
+assemblies="" && for i in Assemblies/str*gtf; do assemblies="$assemblies $i"; done; echo -ne "\n\n## Running stringtie --merge on $assemblies\n"; mkdir -p Assemblies/Stringtie_Merge && stringtie --merge $assemblies -o Assemblies/Stringtie_Merge/merged_stringtie.gtf
 
 ```
 ### 6.2 Concatenate stringtie files
 
 ```console
-cat Assemblies/str* | gffread -T -o Assemblies/Stringtie_Merge/all_stringtie.gtf
+cat Assemblies/str*gtf | gffread -T -o Assemblies/Stringtie_Merge/all_stringtie.gtf
 ```
 
 ### 6.3 Cluster stringtie files
 
 ```console
-cat Assemblies/str* | gffread -T -M -K -Q -o Assemblies/Stringtie_Merge/all_stringtie_clustered.gtf
+cat Assemblies/str*gtf | gffread -T -M -K -Q -o Assemblies/Stringtie_Merge/all_stringtie_clustered.gtf
 
 ```
 ### 6.4 Compare vs reference annotation
