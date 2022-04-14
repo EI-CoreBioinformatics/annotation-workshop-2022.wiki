@@ -7,7 +7,7 @@ export genome=Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa
 ## 2 Build Hisat2 index
 
 ```console
-rm -rf Hisat2 Stringtie Scallop Assemblies Mikado_Compare mikado_compare* portcullis* && mkdir -p Hisat2/db && hisat2-build $genome Hisat2/db/Athaliana_447_TAIR10_Chr3_clean > Hisat2/index.log 2>&1
+rm -rf Hisat2 Stringtie Scallop Assemblies Mikado_Compare mikado_compare* *portcullis* && mkdir -p Hisat2/db && hisat2-build $genome Hisat2/db/Athaliana_447_TAIR10_Chr3_clean > Hisat2/index.log 2>&1
 ```
 
 ## 3 Perform HISAT2 alignment
