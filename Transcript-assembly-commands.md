@@ -110,3 +110,15 @@ for folder in Inputs/Reads/SRR*; do echo -ne "\n\n## Running portcullis on sampl
 ```console
 rm *fix.gff3; cp Hisat2/SRR5956436/portcullis_out/2-junc/portcullis_all.junctions.exon.gff3 SRR5956436_portcullis_all.junctions.exon.gff3 && cp Hisat2/SRR5956436/portcullis_out/3-filt/portcullis_filtered.pass.junctions.exon.gff3 SRR5956436_portcullis_filtered.pass.junctions.exon.gff3 && for i in *gff3; do cat $i | sed 's/match\t/transcript\t/g' | sed 's/match_part\t/exon\t/g' > $i.fix.gff3; done && mikado compare -r Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf -p SRR5956436_portcullis_all.junctions.exon.gff3.fix.gff3 -o mikado_compare_portcullis_all && mikado compare -r Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf -p SRR5956436_portcullis_filtered.pass.junctions.exon.gff3.fix.gff3 -o mikado_compare_portcullis_pass
 ```
+### 7.3 Combine all pass or fail junction files
+
+```console
+junctools set --operator max -o Hisat2/portcullis_pass_junctions.bed union Hisat2/*/portcullis_out/3-filt/
+portcullis_filtered.pass.junctions.bed && junctools set --operator max -o Hisat2/portcullis_fail_junctions.bed union Hisat2/*/portcullis_out/3-filt/portcullis_filtered.fail.junctions.bed
+```
+
+### 7.4 Convert to GFF
+
+```console
+junctools convert -if bed -of egff -o Hisat2/portcullis_pass_junctions.gff Hisat2/portcullis_pass_junctions.bed && junctools convert -if bed -of egff -o Hisat2/portcullis_fail_junctools.gff Hisat2/portcullis_fail_junctions.bed
+```
