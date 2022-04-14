@@ -103,7 +103,7 @@ mkdir -p Assemblies/Stringtie_Merge/Mikado_Compare && for file in Assemblies/Str
 ### 7.1 Portcullis full
 
 ```console
-for folder in Inputs/Reads/SRR*; do echo -ne "\n\n## Running portcullis on sample ${folder} ..." && cd Hisat2/$(basename ${folder}) && rm -rf portcullis && portcullis full --keep_temp --exon_gff --save_bad ../../Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa Hisat2.bam > portcullis.log 2>&1 && cd ../.. && echo done;done
+for folder in Inputs/Reads/SRR*; do echo -ne "\n\n## Running portcullis on sample ${folder} ..." && cd Hisat2/$(basename ${folder}) && rm -rf portcullis_out && portcullis full --keep_temp --exon_gff --save_bad ../../Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa Hisat2.bam > portcullis.log 2>&1 && cd ../.. && echo done;done
 ```
 ### 7.2 Compare results unfiltered vs pass junctions (Sample SRR5956436)
 
