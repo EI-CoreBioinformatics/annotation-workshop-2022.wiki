@@ -2,8 +2,6 @@
 
 ```console
 export genome=Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa
-
-
 ```
 
 ## 2 Build Hisat2 index
