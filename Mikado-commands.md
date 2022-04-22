@@ -45,3 +45,8 @@ mikado util stats Athaliana_447_Araport11.gene_exons.regionA.gtf Athaliana_447_A
 ```console
 paste <(cut -f1,2,3 Athaliana_447_Araport11.gene_exons.regionA.gtf.stats |sed  "1i Reference\t") <(cut -f2,3 mikado.loci.gff3.stats |sed  "1i Mikado") |tabulate -1 -s '\t' -f grid |tee Reference_and_Mikado.stats
 ```
+## 10 Try editing the scoring or configuration file OR using one of the alternative configuration and scoring files
+```console
+mikado pick -p 1 --subloci-out mikado.subloci.gff3 --monoloci-out mikado.monoloci.gff3 --output-dir MyOutput2 --json-conf Alt_configs/2022_configuration.toml --scoring-file Alt_configs/2022_plant.yaml
+```
+Does this improve the gene models?
