@@ -39,7 +39,6 @@ mikado compare -r Athaliana_447_Araport11.gene_exons.regionA.gtf -p MyOutput/mik
 ```console
 mikado util stats MyOutput/mikado.loci.gff3 mikado.loci.gff3.stats
 mikado util stats Athaliana_447_Araport11.gene_exons.regionA.gtf Athaliana_447_Araport11.gene_exons.regionA.gtf.stats
-mikado util stats Athaliana_447_Araport11.gene_exons.regionA.gtf Athaliana_447_Araport11.gene_exons.regionA.gtf.stats
 ```
 
 ## 9 Side by side comparison of the stats
