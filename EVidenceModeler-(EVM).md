@@ -3,8 +3,6 @@
 ## 1) Partition the EVM inputs
 ```console
 partition_EVM_inputs.pl --genome Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa --gene_predictions Inputs/Models/gene_models_list_A.gff3 --protein_alignments Inputs/Evidence/protein_alignments.gff3 --transcript_alignments Inputs/Evidence/transcript_alignments.gff3 --segmentSize 500000 --overlapSize 50000 --partition_listing partitions_list.out
-
-
 ```
 
 ## 2) Extract just the partitions that contain genes in our example region
@@ -15,8 +13,6 @@ grep "Chr3_900001-1400000\|Chr3_1350001-1850000" partitions_list.out > my_partit
 ## 3) Create the EVM commands file
 ```console
 write_EVM_commands.pl --genome Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa --gene_predictions Inputs/Models/gene_models_list_A.gff3 --protein_alignments Inputs/Evidence/protein_alignments.gff3 --transcript_alignments Inputs/Evidence/transcript_alignments.gff3 --weights $PWD/Inputs/Configs/weights.txt --search_long_introns 5000 --output_file_name evm.out  --partitions my_partitions_list.out > commands.list
-
-
 ```
 
 ## 4) We can run the EVM commands for the two partitions
@@ -32,8 +28,6 @@ recombine_EVM_partial_outputs.pl --partitions my_partitions_list.out --output_fi
 ## 6) Convert the EVM output to gff3
 ```console
 convert_EVM_outputs_to_GFF3.pl  --partitions my_partitions_list.out --output evm.out --genome Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa
-
-
 ```
 
 ## 7) Generate the annotation stats for the EVM models
@@ -49,8 +43,6 @@ parse_mikado_stats evm.out.gff3.stats > evm.out.gff3.stats.summary
 ## 9) Compare annotation stats between the reference annotation and the EVM models
 ```console
 Scripts/paste_mikado_summary_stats.sh Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf.stats.summary evm.out.gff3.stats.summary
-
-
 ```
 
 ```
@@ -91,8 +83,6 @@ mikado compare -r Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regio
 ## 12) Run mikado configure
 ```console
 mikado configure --full --list Inputs/Configs/list.txt --reference Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa --scoring plant.yaml --copy-scoring plant.yaml --only-reference-update configuration.toml
-
-
 ```
 
 ## 13) Run mikado prepare
@@ -103,8 +93,6 @@ mikado prepare -p 1 --json-conf configuration.toml
 ## 14) Identify the models with no CDS features and generate a cDNA fasta file of these transcripts
 ```console
 gffread --nc -T -o mikado_prepared.nc.gtf -w mikado_prepared.nc.fasta -g Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa  mikado_prepared.gtf
-
-
 ```
 
 ## 15) Run prodigal to call ORFs
@@ -115,8 +103,6 @@ prodigal -g 1 -f gff -i mikado_prepared.nc.fasta -o mikado_prepared.cds.gff
 ## 16) Load ORFs and junctions
 ```console
 mikado serialise -p 1 --json-conf configuration.toml --junctions Inputs/Mikado/portcullis.pass.junctions.regionA.bed --orfs mikado_prepared.cds.gff
-
-
 ```
 
 ## 17) Run mikado pick to select gene models
@@ -127,8 +113,6 @@ mikado pick -p 4 --output-dir Mikado --json-conf configuration.toml
 ## 18) Run mikado compare to to see how well the EVM-mikado models match the reference annotation
 ```console
 mikado compare -r Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf -p Mikado/mikado.loci.gff3 -o mikado_compare.evm-mikado
-
-
 ```
 
 ## 19) Compare mikado compare results between EVM and EVM-mikado models
@@ -190,8 +174,6 @@ parse_mikado_stats mikado.loci.gff3.stats > mikado.loci.gff3.stats.summary
 ## 22) Compare annotation stats between the reference, EVM and EVM-mikado annotations
 ```console
 Scripts/paste_mikado_summary_stats.sh Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf.stats.summary evm.out.gff3.stats.summary mikado.loci.gff3.stats.summary
-
-
 ```
 ```
 	Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf.stats.summary	evm.out.gff3.stats.summary	mikado.loci.gff3.stats.summary
