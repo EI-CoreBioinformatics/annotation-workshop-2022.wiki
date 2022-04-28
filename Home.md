@@ -6,7 +6,7 @@ Test data download location: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo
 
 [Mikado commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Mikado-commands)
 
-[Reat transcriptome commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Reat)
+[Reat transcriptome commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/REAT-transcriptome)
 
 [Minos commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Minos)
 
