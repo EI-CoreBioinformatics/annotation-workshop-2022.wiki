@@ -113,7 +113,7 @@ rm *fix.gff3; cp Hisat2/SRR5956436/portcullis_out/2-junc/portcullis_all.junction
 ### 7.3 Combine all pass or fail junction files
 
 ```console
-junctools set --operator max -o Hisat2/portcullis_pass_junctions.bed union Hisat2/*/portcullis_out/3-filt/portcullis_filtered.pass.junctions.bed && junctools set --operator max -o Hisat2/portcullis_fail_junctions.bed unionvHisat2/*/portcullis_out/3-filt/portcullis_filtered.fail.junctions.bed
+junctools set --operator max -o Hisat2/portcullis_pass_junctions.bed union Hisat2/*/portcullis_out/3-filt/portcullis_filtered.pass.junctions.bed && junctools set --operator max -o Hisat2/portcullis_fail_junctions.bed union Hisat2/*/portcullis_out/3-filt/portcullis_filtered.fail.junctions.bed
 ```
 
 ### 7.4 Convert to GFF
