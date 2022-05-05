@@ -5,6 +5,9 @@
 ## Commands
 
 ## 1. Minos configure command:
+```console
+cd /home/train/Annotation_workshop/Minos/Chr3-1065466-1464870
+```
 
 ```console
 minos configure --mikado-container /ei/software/cb/mikado/2.2.0/x86_64/mikado-2.2.0.simg -o My_Minos_run --external-metrics External_metrics/external_metrics_workshop.txt --external Config_mikado/external.yaml --genus-identifier ARATH3702 --annotation-version EIv1.0 --use-tpm-for-picking --use-diamond Input_list/list_A_models.txt Config_mikado/scoring_template_v1.7.yaml Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa > minos.configure.My_minos_run.log 2>&1
