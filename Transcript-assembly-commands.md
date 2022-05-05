@@ -121,3 +121,8 @@ junctools set --operator max -o Hisat2/portcullis_pass_junctions.bed union Hisat
 ```console
 junctools convert -if bed -of egff -o Hisat2/portcullis_pass_junctions.gff Hisat2/portcullis_pass_junctions.bed && junctools convert -if bed -of egff -o Hisat2/portcullis_fail_junctools.gff Hisat2/portcullis_fail_junctions.bed
 ```
+
+To clean up directory to the original starting files
+```console
+rm -rf Stringtie Scallop Mikado_Compare Assemblies SRR5956436* mikado_compare_* Hisat2
+```
