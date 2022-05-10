@@ -2,6 +2,10 @@
 
 ## 1) Partition the EVM inputs
 ```console
+cd /home/train/Annotation_workshop/EVM
+```
+
+```console
 partition_EVM_inputs.pl --genome Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa --gene_predictions Inputs/Models/gene_models_list_A.gff3 --protein_alignments Inputs/Evidence/protein_alignments.gff3 --transcript_alignments Inputs/Evidence/transcript_alignments.gff3 --segmentSize 500000 --overlapSize 50000 --partition_listing partitions_list.out
 ```
 
