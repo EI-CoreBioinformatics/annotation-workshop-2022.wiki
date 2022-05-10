@@ -1,6 +1,10 @@
 ## 1 Set the `genome` environment variable
 
 ```console
+cd /home/train/Annotation_workshop/Transcriptome_assembly
+```
+
+```console
 export genome=Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa
 ```
 
