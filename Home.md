@@ -10,7 +10,7 @@ Test data download location: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo
 
 [Minos commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Minos)
 
-[EVidenceModeler-(EVM) commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/EVidenceModeler-(EVM))
+[EVidenceModeler (EVM) commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/EVidenceModeler-(EVM))
 
 [Annotation Web Apollo browser](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Annotation-Web-Apollo-browser)
 
