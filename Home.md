@@ -1,6 +1,6 @@
 Welcome to the [Earlham Institute (EI)](https://www.earlham.ac.uk/) Genome Annotation Workshop 2022 wiki!
 
-Test data download location: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.4638952.svg)](https://doi.org/10.5281/zenodo.4638952)
+Test data download location: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6547650.svg)](https://doi.org/10.5281/zenodo.6547650)
 
 [Transcriptome assembly commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Transcript-assembly-commands)
 
