@@ -1,5 +1,5 @@
 
-## Augustus Training
+## Augustus Training (without optimisation)
 
 ### 1. Setup output directory:
 ```console
