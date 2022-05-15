@@ -73,7 +73,7 @@ start codon frequencies: ATG(800)
 /usr/bin/time -v augustus --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022 Output/good_transcripts.gb.test > Output/augustus.initial_test.txt
 ```
 
-### 9. Check the accuracy report
+### 10. Check the accuracy report
 ```console
 grep -A 22 Evaluation Output/augustus.initial_test.txt
 ...
@@ -108,7 +108,7 @@ What the above means is that:
 > > 75.2% of the predicted exons were exactly as in the test set.
 
 
-### 10. Backup the initial Augustus config directory
+### 11. Backup the initial Augustus config directory
 ```console
 cp -a Output/config Output/ath_wksp2022_config_27Apr2022
 ```
