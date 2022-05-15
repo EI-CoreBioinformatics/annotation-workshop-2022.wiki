@@ -8,6 +8,8 @@ Test data download location: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo
 
 [Reat transcriptome commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/REAT-transcriptome)
 
+[Augustus commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Augustus)
+
 [Minos commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Minos)
 
 [EVidenceModeler (EVM) commands](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/EVidenceModeler-(EVM))
