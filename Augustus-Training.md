@@ -102,9 +102,11 @@ gene level |   307 |   200 |  104 |  203 |   96 |        0.52 |       0.339 |
 ----------------------------------------------------------------------------/
 ```
 What the above means is that:  
-> of the 200 genes 104 were predicted exactly  
-> > 87.2% of the exons were predicted exactly  
-> > 75.2% of the predicted exons were exactly as in the test set.
+```
+Of the 200 genes 104 were predicted exactly  
+  87.2% of the exons were predicted exactly  
+  75.2% of the predicted exons were exactly as in the test set.
+```
 
 
 ### 11. Backup the initial Augustus config directory
