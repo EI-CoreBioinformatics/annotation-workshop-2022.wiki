@@ -7,7 +7,7 @@
 source activate_reat
 ```
 
-## Augustus Prediction - Run1  
+## 1. Augustus Prediction - Run1  
 Augustus gene prediction run making use of all extrinsic evidence along with RNA-Seq expression
 
 ### 1.1 Start Augutstus run: [~22 mins]
@@ -23,7 +23,7 @@ augustus_gtf_to_gff3 ARATH3702_run1 Output/run1.raw.gtf
 ```
 
 
-## Augustus Prediction - Run2  
+## 2. Augustus Prediction - Run2  
 Augustus gene prediction run making use of all extrinsic evidence, same as run1, but without RNA-Seq expression
 
 ### 2.1 Start Augutstus run: [~5 mins]
@@ -38,8 +38,8 @@ rm -rf Output && mkdir -p Output
 augustus_gtf_to_gff3 ARATH3702_run2 Output/run2.raw.gtf
 ```
 
-## Augustus Prediction - Run3  
-Augustus gene prediction run making use of all extrinsic evidence, same as run2, but with more weightage for protein evidences
+## 3. Augustus Prediction - Run3  
+Augustus gene prediction run making use of all extrinsic evidence, same as run2, but with more weightage for protein evidence
 
 ### 3.1 Start Augutstus run: [~5 mins]
 ```console
@@ -53,10 +53,10 @@ rm -rf Output && mkdir -p Output
 augustus_gtf_to_gff3 ARATH3702_run3 Output/run3.raw.gtf
 ```
 
-## Augustus Prediction - Run4  
+## 4. Augustus Prediction - Run4  
 Ab-initio Augustus gene prediction run without making use of any extrinsic evidence
 
-### 4.1 Start Augutstus run: [~1.5 mins]
+### 4.1 Start Augutstus run: [~2 mins]
 ```console
 cd /home/train/Annotation_workshop/Augustus/Prediction/Chr3-1065466-1464870/run4
 rm -rf Output && mkdir -p Output
