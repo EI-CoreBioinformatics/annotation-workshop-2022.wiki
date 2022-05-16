@@ -15,7 +15,7 @@ Guacamole :	`Right-click` to paste the command/text
 
 From Host :	First copy the command/text, `Ctrl + C`
 
-Guacamole :	Open Clipboard, `Ctrl + Shift + Alt` (you should see the copied content in the Clipboard. If not, please copy again)
+Guacamole :	Open Clipboard, `Ctrl + Shift + Alt` (you should see the copied content in the Clipboard. If not, please paste what you have copied inside the `Clipboard` area and copy again `Ctrl + C` from the `Clipboard` what you have just pasted)
 
 Guacamole :	Close Clipboard, `Ctrl + Shift + Alt`
 
