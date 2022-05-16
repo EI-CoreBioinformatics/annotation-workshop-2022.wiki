@@ -19,3 +19,5 @@ Test data download location: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo
 [Workshop data locations](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Guacamole-data-locations)
 
 [Guacamole tips](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Guacamole-tips)
+
+[Troubleshooting](https://github.com/EI-CoreBioinformatics/annotation-workshop-2022/wiki/Troubleshooting)
