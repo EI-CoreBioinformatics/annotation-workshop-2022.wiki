@@ -91,95 +91,7 @@ Chr3	repeats_SRMP1	nonexonpart	1073302	1073342	14	.	.	src=RM;grp=Chr3:hit:482:1.
 Chr3	repeats_SRMP1	nonexonpart	1074028	1074054	13	.	.	src=RM;grp=Chr3:hit:483:1.3.0.5;pri=1;
 ```
 
-### 2. RNA-Seq Junctions ([Portcullis](https://github.com/EI-CoreBioinformatics/portcullis))
-
-#### Raw input file format
-```
-Chr3	Reat_Portcullis_Pass_Junctions	match	1068053	1068618	1.000	-	.	ID=All_portcullis_pass_69584;Name=All_portcullis_pass_69584;Note=1.000
-Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068053	1068180	1.000	-	.	ID=All_portcullis_pass_69584.exon1;Parent=All_portcullis_pass_69584
-Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068486	1068618	1.000	-	.	ID=All_portcullis_pass_69584.exon2;Parent=All_portcullis_pass_69584
-Chr3	Reat_Portcullis_Pass_Junctions	match	1068542	1068925	1.000	-	.	ID=All_portcullis_pass_69585;Name=All_portcullis_pass_69585;Note=1.000
-Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068542	1068675	1.000	-	.	ID=All_portcullis_pass_69585.exon1;Parent=All_portcullis_pass_69585
-Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068786	1068925	1.000	-	.	ID=All_portcullis_pass_69585.exon2;Parent=All_portcullis_pass_69585
-Chr3	Reat_Portcullis_Pass_Junctions	match	1068871	1069201	0.928	-	.	ID=All_portcullis_pass_69586;Name=All_portcullis_pass_69586;Note=0.928
-Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068871	1069003	0.928	-	.	ID=All_portcullis_pass_69586.exon1;Parent=All_portcullis_pass_69586
-Chr3	Reat_Portcullis_Pass_Junctions	match_part	1069108	1069201	0.928	-	.	ID=All_portcullis_pass_69586.exon2;Parent=All_portcullis_pass_69586
-```
-
-#### Augustus hints GFF file format
-```
-# Gold set
-Chr3	Portcullis_pass_gold_SEP6	intron	1068181	1068485	1.000	-	.	src=E;grp=All_portcullis_pass_69584;pri=6;
-Chr3	Portcullis_pass_gold_SEP6	intron	1068676	1068785	1.000	-	.	src=E;grp=All_portcullis_pass_69585;pri=6;
-
-# Silver set
-Chr3	Portcullis_pass_silver_SEP4	intron	1069004	1069107	0.928	-	.	src=E;grp=All_portcullis_pass_69586;pri=4;
-
-```
-
-### 3. Protein Alignments
-
-#### Raw input file format
-```
-Chr3	BrapaFPsc_run3_spaln	match	1178718	1180537	2213.7	+	.	ID=Brara.E03498.1.v1.3.m2;Prev_Parent=Brara.E03498.1.v1.3.g2;Name=Brara.E03498.1.v1.3.m2;Note=Brara.E03498.1.v1.3|cov:100.00|id:85.50|cds_id:97.1|cds_exon_f1:57.14|cds_junction_f1:80.00|cds_ccode:j|min_ef1:0.00|max_ef1:100.00|avg_ef1:34.00|min_jf1:0.00|max_jf1:100.00|avg_jf1:28.02;cds_id=97.1;cds_exon_f1=57.14;cds_junction_f1=80.00;cds_ccode=j;min_ef1=0.00;max_ef1=100.00;avg_ef1=34.00;min_jf1=0.00;max_jf1=100.00;avg_jf1=28.02
-Chr3	BrapaFPsc_run3_spaln	match_part	1178718	1178819	68.75	+	0	ID=Brara.E03498.1.v1.3.m2.exon1;Parent=Brara.E03498.1.v1.3.m2
-Chr3	BrapaFPsc_run3_spaln	match_part	1179106	1180254	88.51	+	0	ID=Brara.E03498.1.v1.3.m2.exon2;Parent=Brara.E03498.1.v1.3.m2
-Chr3	BrapaFPsc_run3_spaln	match_part	1180340	1180537	75.0	+	0	ID=Brara.E03498.1.v1.3.m2.exon3;Parent=Brara.E03498.1.v1.3.m2
-```
-
-#### Augustus hints GFF file format
-```
-# In Augustus run1 and run2
-Chr3	BrapaFPsc_spaln_protein_SPP4	CDSpart	1178718	1178819	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
-Chr3	BrapaFPsc_spaln_protein_SPP4	CDS	1179106	1180254	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
-Chr3	BrapaFPsc_spaln_protein_SPP4	CDSpart	1180340	1180537	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
-Chr3	BrapaFPsc_spaln_protein_SPP4	intron	1178820	1179105	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
-Chr3	BrapaFPsc_spaln_protein_SPP4	intron	1180255	1180339	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
-
-# In Augustus run3
-Chr3	BrapaFPsc_spaln_protein_SPP9	CDSpart	1178718	1178819	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
-Chr3	BrapaFPsc_spaln_protein_SPP9	CDS	1179106	1180254	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
-Chr3	BrapaFPsc_spaln_protein_SPP9	CDSpart	1180340	1180537	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
-Chr3	BrapaFPsc_spaln_protein_SPP9	intron	1178820	1179105	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
-Chr3	BrapaFPsc_spaln_protein_SPP9	intron	1180255	1180339	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
-
-```
-
-### 4. Transcript Assemblies ([Mikado](https://github.com/EI-CoreBioinformatics/mikado) output)
-
-#### Raw input file format
-```
-Chr3	Mikado_permissive_loci	gene	1083763	1086277	16	+	.	ID=mikado.Chr3G314;Name=mikado.Chr3G314;multiexonic=True;superlocus=Mikado_permissive_superlocus:Chr3+:1081002-1086277
-Chr3	Mikado_permissive_loci	mRNA	1083763	1086277	16.0	+	.	ID=mikado.Chr3G314.1;Parent=mikado.Chr3G314;Name=mikado.Chr3G314.1;rpkm=0.1327;alias=SRR7947123.hisat.scallop_SRR7947123_SCLP.387.179.0;canonical_junctions=1,2;canonical_number=2;canonical_proportion=1.0;cds_padded=False;cov=1.8603;exon=3;padded=True;primary=True
-Chr3	Mikado_permissive_loci	exon	1083763	1084000	.	+	.	ID=mikado.Chr3G314.1.exon1;Parent=mikado.Chr3G314.1
-Chr3	Mikado_permissive_loci	five_prime_UTR	1083763	1084000	.	+	.	ID=mikado.Chr3G314.1.five_prime_UTR1;Parent=mikado.Chr3G314.1
-Chr3	Mikado_permissive_loci	exon	1084105	1084935	.	+	.	ID=mikado.Chr3G314.1.exon2;Parent=mikado.Chr3G314.1
-Chr3	Mikado_permissive_loci	five_prime_UTR	1084105	1084135	.	+	.	ID=mikado.Chr3G314.1.five_prime_UTR2;Parent=mikado.Chr3G314.1
-Chr3	Mikado_permissive_loci	CDS	1084136	1084935	.	+	0	ID=mikado.Chr3G314.1.CDS1;Parent=mikado.Chr3G314.1
-Chr3	Mikado_permissive_loci	CDS	1085057	1085096	.	+	1	ID=mikado.Chr3G314.1.CDS2;Parent=mikado.Chr3G314.1
-Chr3	Mikado_permissive_loci	exon	1085057	1086277	.	+	.	ID=mikado.Chr3G314.1.exon3;Parent=mikado.Chr3G314.1
-Chr3	Mikado_permissive_loci	three_prime_UTR	1085097	1086277	.	+	.	ID=mikado.Chr3G314.1.three_prime_UTR1;Parent=mikado.Chr3G314.1
-```
-
-#### Augustus hints GFF file format
-```
-# In Augustus Run1 and Run2
-Chr3	Mikado_short_and_long_gold_SMP10	exonpart	1083763	1084000	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SMP10	exon	1084105	1084935	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SMP10	exonpart	1085057	1086277	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SMP10	intron	1084001	1084104	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SMP10	intron	1084936	1085056	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-
-# In Augustus Run3
-Chr3	Mikado_short_and_long_gold_SEP10	exonpart	1083763	1084000	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SEP10	exon	1084105	1084935	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SEP10	exonpart	1085057	1086277	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SEP10	intron	1084001	1084104	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-Chr3	Mikado_short_and_long_gold_SEP10	intron	1084936	1085056	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
-
-```
-
-### 5. RNA-Seq expression (BAM)
+### 2. RNA-Seq expression (BAM)
 
 #### Raw input file format
 ```
@@ -221,3 +133,94 @@ Chr3	SRR5956436_hisat_Reverse_SWP3	exonpart	1067888	1067897	16.000	-	.	src=W;pri
 Chr3	SRR5956436_hisat_Reverse_SWP3	exonpart	1067898	1067907	16.700	-	.	src=W;pri=3;mult=16;
 Chr3	SRR5956436_hisat_Reverse_SWP3	exonpart	1067908	1067917	14.800	-	.	src=W;pri=3;mult=14;
 ```
+
+### 3. RNA-Seq Junctions ([Portcullis](https://github.com/EI-CoreBioinformatics/portcullis))
+
+#### Raw input file format
+```
+Chr3	Reat_Portcullis_Pass_Junctions	match	1068053	1068618	1.000	-	.	ID=All_portcullis_pass_69584;Name=All_portcullis_pass_69584;Note=1.000
+Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068053	1068180	1.000	-	.	ID=All_portcullis_pass_69584.exon1;Parent=All_portcullis_pass_69584
+Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068486	1068618	1.000	-	.	ID=All_portcullis_pass_69584.exon2;Parent=All_portcullis_pass_69584
+Chr3	Reat_Portcullis_Pass_Junctions	match	1068542	1068925	1.000	-	.	ID=All_portcullis_pass_69585;Name=All_portcullis_pass_69585;Note=1.000
+Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068542	1068675	1.000	-	.	ID=All_portcullis_pass_69585.exon1;Parent=All_portcullis_pass_69585
+Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068786	1068925	1.000	-	.	ID=All_portcullis_pass_69585.exon2;Parent=All_portcullis_pass_69585
+Chr3	Reat_Portcullis_Pass_Junctions	match	1068871	1069201	0.928	-	.	ID=All_portcullis_pass_69586;Name=All_portcullis_pass_69586;Note=0.928
+Chr3	Reat_Portcullis_Pass_Junctions	match_part	1068871	1069003	0.928	-	.	ID=All_portcullis_pass_69586.exon1;Parent=All_portcullis_pass_69586
+Chr3	Reat_Portcullis_Pass_Junctions	match_part	1069108	1069201	0.928	-	.	ID=All_portcullis_pass_69586.exon2;Parent=All_portcullis_pass_69586
+```
+
+#### Augustus hints GFF file format
+```
+# Gold set
+Chr3	Portcullis_pass_gold_SEP6	intron	1068181	1068485	1.000	-	.	src=E;grp=All_portcullis_pass_69584;pri=6;
+Chr3	Portcullis_pass_gold_SEP6	intron	1068676	1068785	1.000	-	.	src=E;grp=All_portcullis_pass_69585;pri=6;
+
+# Silver set
+Chr3	Portcullis_pass_silver_SEP4	intron	1069004	1069107	0.928	-	.	src=E;grp=All_portcullis_pass_69586;pri=4;
+
+```
+
+
+### 4. Transcript Assemblies ([Mikado](https://github.com/EI-CoreBioinformatics/mikado) output)
+
+#### Raw input file format
+```
+Chr3	Mikado_permissive_loci	gene	1083763	1086277	16	+	.	ID=mikado.Chr3G314;Name=mikado.Chr3G314;multiexonic=True;superlocus=Mikado_permissive_superlocus:Chr3+:1081002-1086277
+Chr3	Mikado_permissive_loci	mRNA	1083763	1086277	16.0	+	.	ID=mikado.Chr3G314.1;Parent=mikado.Chr3G314;Name=mikado.Chr3G314.1;rpkm=0.1327;alias=SRR7947123.hisat.scallop_SRR7947123_SCLP.387.179.0;canonical_junctions=1,2;canonical_number=2;canonical_proportion=1.0;cds_padded=False;cov=1.8603;exon=3;padded=True;primary=True
+Chr3	Mikado_permissive_loci	exon	1083763	1084000	.	+	.	ID=mikado.Chr3G314.1.exon1;Parent=mikado.Chr3G314.1
+Chr3	Mikado_permissive_loci	five_prime_UTR	1083763	1084000	.	+	.	ID=mikado.Chr3G314.1.five_prime_UTR1;Parent=mikado.Chr3G314.1
+Chr3	Mikado_permissive_loci	exon	1084105	1084935	.	+	.	ID=mikado.Chr3G314.1.exon2;Parent=mikado.Chr3G314.1
+Chr3	Mikado_permissive_loci	five_prime_UTR	1084105	1084135	.	+	.	ID=mikado.Chr3G314.1.five_prime_UTR2;Parent=mikado.Chr3G314.1
+Chr3	Mikado_permissive_loci	CDS	1084136	1084935	.	+	0	ID=mikado.Chr3G314.1.CDS1;Parent=mikado.Chr3G314.1
+Chr3	Mikado_permissive_loci	CDS	1085057	1085096	.	+	1	ID=mikado.Chr3G314.1.CDS2;Parent=mikado.Chr3G314.1
+Chr3	Mikado_permissive_loci	exon	1085057	1086277	.	+	.	ID=mikado.Chr3G314.1.exon3;Parent=mikado.Chr3G314.1
+Chr3	Mikado_permissive_loci	three_prime_UTR	1085097	1086277	.	+	.	ID=mikado.Chr3G314.1.three_prime_UTR1;Parent=mikado.Chr3G314.1
+```
+
+#### Augustus hints GFF file format
+```
+# In Augustus Run1 and Run2
+Chr3	Mikado_short_and_long_gold_SMP10	exonpart	1083763	1084000	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SMP10	exon	1084105	1084935	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SMP10	exonpart	1085057	1086277	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SMP10	intron	1084001	1084104	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SMP10	intron	1084936	1085056	.	+	.	src=M;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+
+# In Augustus Run3
+Chr3	Mikado_short_and_long_gold_SEP10	exonpart	1083763	1084000	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SEP10	exon	1084105	1084935	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SEP10	exonpart	1085057	1086277	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SEP10	intron	1084001	1084104	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+Chr3	Mikado_short_and_long_gold_SEP10	intron	1084936	1085056	.	+	.	src=E;grp=Mikado_short_and_long_gold.Chr3G314.1;pri=10;
+
+```
+
+### 5. Protein Alignments
+
+#### Raw input file format
+```
+Chr3	BrapaFPsc_run3_spaln	match	1178718	1180537	2213.7	+	.	ID=Brara.E03498.1.v1.3.m2;Prev_Parent=Brara.E03498.1.v1.3.g2;Name=Brara.E03498.1.v1.3.m2;Note=Brara.E03498.1.v1.3|cov:100.00|id:85.50|cds_id:97.1|cds_exon_f1:57.14|cds_junction_f1:80.00|cds_ccode:j|min_ef1:0.00|max_ef1:100.00|avg_ef1:34.00|min_jf1:0.00|max_jf1:100.00|avg_jf1:28.02;cds_id=97.1;cds_exon_f1=57.14;cds_junction_f1=80.00;cds_ccode=j;min_ef1=0.00;max_ef1=100.00;avg_ef1=34.00;min_jf1=0.00;max_jf1=100.00;avg_jf1=28.02
+Chr3	BrapaFPsc_run3_spaln	match_part	1178718	1178819	68.75	+	0	ID=Brara.E03498.1.v1.3.m2.exon1;Parent=Brara.E03498.1.v1.3.m2
+Chr3	BrapaFPsc_run3_spaln	match_part	1179106	1180254	88.51	+	0	ID=Brara.E03498.1.v1.3.m2.exon2;Parent=Brara.E03498.1.v1.3.m2
+Chr3	BrapaFPsc_run3_spaln	match_part	1180340	1180537	75.0	+	0	ID=Brara.E03498.1.v1.3.m2.exon3;Parent=Brara.E03498.1.v1.3.m2
+```
+
+#### Augustus hints GFF file format
+```
+# In Augustus run1 and run2
+Chr3	BrapaFPsc_spaln_protein_SPP4	CDSpart	1178718	1178819	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
+Chr3	BrapaFPsc_spaln_protein_SPP4	CDS	1179106	1180254	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
+Chr3	BrapaFPsc_spaln_protein_SPP4	CDSpart	1180340	1180537	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
+Chr3	BrapaFPsc_spaln_protein_SPP4	intron	1178820	1179105	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
+Chr3	BrapaFPsc_spaln_protein_SPP4	intron	1180255	1180339	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=4;
+
+# In Augustus run3
+Chr3	BrapaFPsc_spaln_protein_SPP9	CDSpart	1178718	1178819	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
+Chr3	BrapaFPsc_spaln_protein_SPP9	CDS	1179106	1180254	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
+Chr3	BrapaFPsc_spaln_protein_SPP9	CDSpart	1180340	1180537	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
+Chr3	BrapaFPsc_spaln_protein_SPP9	intron	1178820	1179105	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
+Chr3	BrapaFPsc_spaln_protein_SPP9	intron	1180255	1180339	68.75	+	0	src=P;grp=Brara.E03498.1.v1.3.m2;pri=9;
+
+```
+
+
