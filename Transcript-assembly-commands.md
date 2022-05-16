@@ -8,7 +8,7 @@ cd /home/train/Annotation_workshop/Transcriptome_assembly
 export genome=Inputs/Reference/Athaliana_447_TAIR10_Chr3_clean.fa
 ```
 
-## 2 Build Hisat2 index
+## 2 Build [Hisat2](http://daehwankimlab.github.io/hisat2/manual/) index
 
 ```console
 rm -rf Hisat2 Stringtie Scallop Assemblies Mikado_Compare mikado_compare* *portcullis* && mkdir -p Hisat2/db && hisat2-build $genome Hisat2/db/Athaliana_447_TAIR10_Chr3_clean > Hisat2/index.log 2>&1
@@ -39,14 +39,14 @@ for folder in Inputs/Reads/SR*; do echo -e "\n\n## Running Hisat2 on sample ${fo
 mkdir -p {Stringtie,Scallop}/SRR5956436 
 ```
 
-### 4.1 Stringtie sample SRR5956436
+### 4.1 [Stringtie](http://www.ccb.jhu.edu/software/stringtie/index.shtml?t=manual) sample SRR5956436
 
 ```console
 
 stringtie Hisat2/SRR5956436/Hisat2.bam -o Stringtie/SRR5956436/SRR5956436.gtf > Stringtie/SRR5956436/stringtie.log 2>&1
 ```
 
-### 4.2 Scallop sample SRR5956436
+### 4.2 [Scallop](https://github.com/Kingsford-Group/scallop) sample SRR5956436
 
 ```console
 scallop -i Hisat2/SRR5956436/Hisat2.bam -o Scallop/SRR5956436/SRR5956436.gtf > Scallop/SRR5956436/scallop.log 2>&1
@@ -65,7 +65,7 @@ for folder in Inputs/Reads/SRR*; do echo -ne "\n\n## Running stringtie on sample
 ```console
 for folder in Inputs/Reads/SRR*; do echo -ne "\n\n## Running scallop on sample ${folder} ..." && folder=$(basename ${folder}) && mkdir -p Assemblies && mkdir -p Scallop/${folder} && scallop -i Hisat2/${folder}/Hisat2.bam -o Scallop/${folder}/${folder}.gtf > Scallop/${folder}/scallop.log 2>&1 && cp Scallop/${folder}/${folder}.gtf Assemblies/scallop-${folder}.gtf && echo done;done
 ```
-## 5 Mikado compare
+## 5 [Mikado Compare](https://mikado.readthedocs.io/en/v2.1.1/Usage/Compare/)
 
 ### 5.1 Compare stringtie vs scallop
 
@@ -102,7 +102,7 @@ cat Assemblies/str*gtf | gffread -T -M -K -Q -o Assemblies/Stringtie_Merge/all_s
 mkdir -p Assemblies/Stringtie_Merge/Mikado_Compare && for file in Assemblies/Stringtie_Merge/*gtf; do outfile=$(basename ${file} .gtf) && echo $file && mikado compare -r Inputs/Ref_Annotation/Athaliana_447_Araport11.gene_exons.regionA.gtf -p $file -o Assemblies/Stringtie_Merge/Mikado_Compare/mikado_compare_ref_v_${outfile}; done
 ```
 
-## 7 Portcullis
+## 7 [Portcullis](https://github.com/EI-CoreBioinformatics/portcullis)
 
 ### 7.1 Portcullis full
 
