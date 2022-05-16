@@ -8,7 +8,7 @@ source activate_reat
 ```
 
 ## 1. Augustus Prediction - Run1  
-Augustus gene prediction run making use of all extrinsic evidence along with RNA-Seq expression
+Augustus gene prediction run making use of all extrinsic evidence and weighted towards transcript assemblies along with RNA-Seq coverage 
 
 ### 1.1 Start Augutstus run: [~22 mins]
 ```console
@@ -24,7 +24,7 @@ augustus_gtf_to_gff3 ARATH3702_run1 Output/run1.raw.gtf
 
 
 ## 2. Augustus Prediction - Run2  
-Augustus gene prediction run making use of all extrinsic evidence, same as run1, but without RNA-Seq expression
+Augustus gene prediction run making use of all extrinsic evidence, same as run1, but without RNA-Seq coverage
 
 ### 2.1 Start Augutstus run: [~5 mins]
 ```console
@@ -39,7 +39,7 @@ augustus_gtf_to_gff3 ARATH3702_run2 Output/run2.raw.gtf
 ```
 
 ## 3. Augustus Prediction - Run3  
-Augustus gene prediction run making use of all extrinsic evidence, same as run2, but with more weightage for protein evidence
+Augustus gene prediction run making use of all extrinsic evidence, same as run2, but weighted towards protein alignments
 
 ### 3.1 Start Augutstus run: [~5 mins]
 ```console
