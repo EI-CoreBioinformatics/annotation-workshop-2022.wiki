@@ -13,12 +13,12 @@ mikado configure --full --list list.txt --reference Inputs/Assembly/Athaliana_44
 mikado prepare -p 1 --json-conf configuration.toml
 ```
 
-## 3 Run prodigal to call ORFs
+## 3 Run [Prodigal](https://github.com/hyattpd/Prodigal) to call ORFs
 ```console
 prodigal -g 1 -f gff -i mikado_prepared.fasta -o mikado_prepared.cds.gff
 ```
 
-## 4 Run diamond for homology scores
+## 4 Run [diamond](https://github.com/bbuchfink/diamond) for homology scores
 ```console
 diamond blastx --threads 1 -q mikado_prepared.fasta -d Homology/selected_species -o mikado_prepared_matches.tsv --outfmt 6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore ppos btop
 ```
