@@ -28,7 +28,7 @@ diamond blastx --threads 1 -q mikado_prepared.fasta -d Homology/selected_species
 mikado serialise -p 1 --tsv mikado_prepared_matches.tsv --orfs mikado_prepared.cds.gff --json-conf configuration.toml
 ```
 
-## 6 Run mikado pick to identify gene loic and select the best transcripts
+## 6 Run mikado pick to identify gene loci and select the best transcripts
 ```console
 mikado pick -p 1 --subloci-out mikado.subloci.gff3 --monoloci-out mikado.monoloci.gff3 --output-dir MyOutput --json-conf configuration.toml
 ```
