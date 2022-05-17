@@ -48,7 +48,7 @@ cp -a /opt/venvs/reat/x86_64/config Output/config
 
 ### 6. Create an Augustus metadata parameters files for your species.
 ```console
-new_species.pl --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022
+new_species.pl --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022
 ```
 
 ### 7. Turn on the prediction of untranslated (UTR) regions (UTR `off` to `on`)
@@ -58,7 +58,7 @@ vim Output/config/species/ath_wksp2022/ath_wksp2022_parameters.cfg
 
 ### 8. Make an initial Augustus training. This creates parameter files for exon, intron and intergenic region in the directory `$AUGUSTUS_CONFIG_PATH/species/ath_Apr2022 `
 ```console
-etraining Output/good_transcripts.gb.train --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 --stopCodonExcludedFromCDS=false
+etraining Output/good_transcripts.gb.train --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022 --stopCodonExcludedFromCDS=false
 ...
 ...
 start codon frequencies: ATG(800)
@@ -69,7 +69,7 @@ start codon frequencies: ATG(800)
 
 ### 9. Check initial Augustus prediction accuracy (without optimisation) [< 2 minutes]
 ```console
-/usr/bin/time -v augustus --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/good_transcripts.gb.test > Output/augustus.initial_test.txt
+/usr/bin/time -v augustus --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022 Output/good_transcripts.gb.test > Output/augustus.initial_test.txt
 ```
 
 ### 10. Check the accuracy report
@@ -110,17 +110,17 @@ Of the 200 genes 104 were predicted exactly
 
 ### 11. Start the optimize_augustus.pl script to optimise the prediction accuracy by adjusting the meta parameters in the `*_parameters.cfg` file. This optimisation can take quite some time. For the current dataset, with 32 cpus and kfold of 32, the runtime was ~1h 20m.
 ```console
-/usr/bin/time -v optimize_augustus.pl --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/good_transcripts.gb.train --cpus=32 --kfold=32 --UTR=on
+/usr/bin/time -v optimize_augustus.pl --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022 Output/good_transcripts.gb.train --cpus=32 --kfold=32 --UTR=on
 ```
 
 ### 12. After optimize_augustus.pl has finished or (after you have interrupted it) you should (re)train AUGUSTUS 
 ```console
-etraining Output/good_transcripts.gb.train --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 --stopCodonExcludedFromCDS=false
+etraining Output/good_transcripts.gb.train --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022 --stopCodonExcludedFromCDS=false
 ```
 
 ### 13. Check final Augustus prediction accuracy (post optimisation) [< 2 minutes]
 ```console
-augustus --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/good_transcripts.gb.test > Output/augustus.final_test.txt
+augustus --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022 Output/good_transcripts.gb.test > Output/augustus.final_test.txt
 ```
 
 ### 13. Check the accuracy report, post optimisation
@@ -162,7 +162,7 @@ Of the 200 genes 108 were predicted exactly  (an increase by 4 genes)
 
 ### 11. Backup the final Augustus config directory
 ```console
-cp -a Output/config Output/ath_Apr2022_config_27Apr2022
+cp -a Output/config Output/ath_wksp2022_config_27Apr2022
 ```
 
 
