@@ -59,6 +59,8 @@ vim Output/config/species/ath_wksp2022/ath_wksp2022_parameters.cfg
 ### 8. Make an initial Augustus training. This creates parameter files for exon, intron and intergenic region in the directory `$AUGUSTUS_CONFIG_PATH/species/ath_wksp2022`
 ```console
 etraining Output/good_transcripts.gb.train --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_wksp2022 --stopCodonExcludedFromCDS=false
+```
+```
 ...
 ...
 start codon frequencies: ATG(800)
@@ -75,6 +77,8 @@ start codon frequencies: ATG(800)
 ### 10. Check the accuracy report
 ```console
 grep -A 22 Evaluation Output/augustus.initial_test.txt
+```
+```
 ...
 ...
 *******      Evaluation of gene prediction     *******
