@@ -114,7 +114,7 @@ Of the 200 genes 104 were predicted exactly
 
 ### 11. Start the optimize_augustus.pl script to optimise the prediction accuracy by adjusting the meta parameters in the `*_parameters.cfg` file. This optimisation can take quite some time. For the current dataset, with 32 cpus and kfold of 32, the runtime was ~1h 20m.
 ```console
-/usr/bin/time -v optimize_augustus.pl --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/good_transcripts.gb.train --cpus=32 --kfold=32 --UTR=on
+/usr/bin/time -v optimize_augustus.pl --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/good_transcripts.gb.train --cpus=4 --kfold=8 --UTR=on
 ```
 
 ### 12. After optimize_augustus.pl has finished or (after you have interrupted it) you should (re)train AUGUSTUS 
