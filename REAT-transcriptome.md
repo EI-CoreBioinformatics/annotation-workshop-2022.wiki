@@ -1,4 +1,4 @@
-## 1 Run reat transcriptome on Arabidopsis illumina short read and PacBio IsoSeq
+## 1 Run [reat transcriptome](https://reat.readthedocs.io/en/latest/modules/transcriptome/index.html) on Arabidopsis illumina short read and PacBio IsoSeq
 
 ```console
 cd /home/train/Annotation_workshop/Reat_transcriptome/Arabidopsis/Chr3-1065466-1464870
