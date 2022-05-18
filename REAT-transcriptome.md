@@ -21,6 +21,5 @@ reat --jar_cromwell Inputs/Configs/cromwell.jar --runtime_configuration Inputs/C
 
 ## To clean up to just original files
 ```console
-rm -rf log.err scoring all long reat_input.json cromwell-workflow-logs cromwell-executions run_details.j
-son outputs log.out
+rm -rf log.err scoring all long reat_input.json cromwell-workflow-logs cromwell-executions run_details.json outputs log.out
 ```
