@@ -112,7 +112,9 @@ Of the 200 genes 104 were predicted exactly
   75.2% of the predicted exons were exactly as in the test set.
 ```
 
-### 11. Start the optimize_augustus.pl script to optimise the prediction accuracy by adjusting the meta parameters in the `*_parameters.cfg` file. This optimisation can take quite some time. For the current dataset, with 32 cpus and kfold of 32, the runtime was ~1h 20m.
+
+
+### 11. Start the optimize_augustus.pl script to optimise the prediction accuracy by adjusting the meta parameters in the `*_parameters.cfg` file. This optimisation can take quite some time.
 ```console
 /usr/bin/time -v optimize_augustus.pl --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/good_transcripts.gb.train --cpus=4 --kfold=8 --UTR=on
 ```
@@ -127,13 +129,48 @@ etraining Output/good_transcripts.gb.train --AUGUSTUS_CONFIG_PATH=$PWD/Output/co
 augustus --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/good_transcripts.gb.test > Output/augustus.final_test.txt
 ```
 
-### 13. Check the accuracy report, post optimisation
+
+### 14. Check the accuracy report, post optimisation
 ```console
 grep -A 22 Evaluation Output/augustus.final_test.txt
 ```
+
+### if we run optimise Augustus with 4 CPUs and 8 kfold (~16 hrs)
 ```
-...
-...
+*******      Evaluation of gene prediction     *******
+
+---------------------------------------------\
+                 | sensitivity | specificity |
+---------------------------------------------|
+nucleotide level |       0.986 |       0.796 |
+---------------------------------------------/
+
+----------------------------------------------------------------------------------------------------------\
+           |  #pred |  #anno |      |    FP = false pos. |    FN = false neg. |             |             |
+           | total/ | total/ |   TP |--------------------|--------------------| sensitivity | specificity |
+           | unique | unique |      | part | ovlp | wrng | part | ovlp | wrng |             |             |
+----------------------------------------------------------------------------------------------------------|
+           |        |        |      |                399 |                138 |             |             |
+exon level |   1631 |   1370 | 1232 | ------------------ | ------------------ |       0.899 |       0.755 |
+           |   1631 |   1370 |      |  101 |    4 |  294 |  105 |    4 |   29 |             |             |
+----------------------------------------------------------------------------------------------------------/
+
+----------------------------------------------------------------------------\
+transcript | #pred | #anno |   TP |   FP |   FN | sensitivity | specificity |
+----------------------------------------------------------------------------|
+gene level |   309 |   200 |  111 |  198 |   89 |       0.555 |       0.359 |
+----------------------------------------------------------------------------/
+```
+
+What the above means is that:  
+```
+Of the 200 genes 111 were predicted exactly  (an increase by 4 genes)
+  89.9% of the exons were predicted exactly  
+  75.5% of the predicted exons were exactly as in the test set.
+```
+
+### if we run optimise Augustus with 32 CPUs and 32 kfold (~1h 20m)
+```
 *******      Evaluation of gene prediction     *******
 
 ---------------------------------------------\
@@ -158,7 +195,6 @@ transcript | #pred | #anno |   TP |   FP |   FN | sensitivity | specificity |
 gene level |   303 |   200 |  108 |  195 |   92 |        0.54 |       0.356 |
 ----------------------------------------------------------------------------/
 ```
-
 What the above means is that:  
 ```
 Of the 200 genes 108 were predicted exactly  (an increase by 4 genes)
@@ -166,7 +202,7 @@ Of the 200 genes 108 were predicted exactly  (an increase by 4 genes)
   75.3% of the predicted exons were exactly as in the test set.
 ```
 
-### 11. Backup the final Augustus config directory
+### 15. Backup the final Augustus config directory
 ```console
 cp -a Output/config Output/ath_Apr2022_config_27Apr2022
 ```
