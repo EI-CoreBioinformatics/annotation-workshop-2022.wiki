@@ -129,7 +129,7 @@ augustus --AUGUSTUS_CONFIG_PATH=$PWD/Output/config --species=ath_Apr2022 Output/
 
 ### 13. Check the accuracy report, post optimisation
 ```console
-grep -A 22 Evaluation augustus.final_test.txt
+grep -A 22 Evaluation Output/augustus.final_test.txt
 ```
 ```
 ...
