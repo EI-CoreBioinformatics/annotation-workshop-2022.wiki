@@ -164,7 +164,7 @@ gene level |   309 |   200 |  111 |  198 |   89 |       0.555 |       0.359 |
 
 What the above means is that:  
 ```
-Of the 200 genes 111 were predicted exactly  (an increase by 4 genes)
+Of the 200 genes 111 were predicted exactly  (an increase by 4 genes compared to 32 CPUs and 32 kfold run below)
   89.9% of the exons were predicted exactly  
   75.5% of the predicted exons were exactly as in the test set.
 ```
@@ -197,7 +197,7 @@ gene level |   303 |   200 |  108 |  195 |   92 |        0.54 |       0.356 |
 ```
 What the above means is that:  
 ```
-Of the 200 genes 108 were predicted exactly  (an increase by 4 genes)
+Of the 200 genes 108 were predicted exactly  (a decrease by 4 genes compared to 4 CPUs and 8 kfold run above)
   89.4% of the exons were predicted exactly  
   75.3% of the predicted exons were exactly as in the test set.
 ```
